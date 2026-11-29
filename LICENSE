@@ -1,0 +1,89 @@
+CladeDB Source-Private & Community Binary License
+Copyright 2026 The CladeDB Authors. All rights reserved.
+
+1. Server Engine Source Code (Proprietary)
+
+All CladeDB server engine source code — including internal server packages
+under internal/, server and administrative binaries under cmd/, and associated
+build or packaging tooling, except where explicitly designated otherwise — is
+proprietary to The CladeDB Authors. No rights are granted to copy, modify,
+distribute, sublicense, or create derivative works from the server engine
+source code without a separate written license agreement from The CladeDB
+Authors.
+
+2. CladeDB Community Edition Binaries (Free Production Use)
+
+Subject to the terms and conditions of this License, The CladeDB Authors grant
+you a non-exclusive, worldwide, royalty-free, revocable license to download,
+install, and execute official prepackaged CladeDB Community Edition binaries
+for development, testing, evaluation, and commercial production use, subject
+to the following operational limits and restrictions:
+
+  a. Operational Scope: Up to 200 GiB of persistent user data and up to 2
+     cluster nodes per deployment.
+  b. No Managed DBaaS Resale: You may not offer CladeDB Community Edition,
+     directly or indirectly, as a hosted or managed database-as-a-service
+     (DBaaS) or commercial database hosting offering to third parties.
+  c. No Unauthorized Redistribution or Circumvention: You may not
+     redistribute, repackage, resell, reverse engineer, decompile, or attempt
+     to bypass edition limits or licensing controls in Community Edition
+     binaries.
+  d. Data Portability Guarantee: Reaching the 200 GiB persistent user-data
+     cap enforces a soft write-cap only. Read, delete, backup, export, and
+     online reorganization operations remain available at all times.
+
+3. CladeDB Scale Edition (Commercial License)
+
+CladeDB Scale Edition removes Community Edition persistent user-data and
+cluster node limits (or enforces custom enterprise capacity limits) using an
+offline cryptographically signed Ed25519 license key with zero phone-home.
+Use of CladeDB Scale Edition requires a valid commercial license agreement
+with The CladeDB Authors. Community and Scale editions share an identical
+on-disk storage format with zero data migration required when upgrading.
+
+4. Permissively Licensed Client SDKs, Public Headers, and Plugins (BSD-3-Clause)
+
+Client libraries and SDKs under pkg/ and sdk/, public C ABI headers under
+cabi/, and companion integrations under plugins/ remain permissively licensed
+under the BSD-3-Clause License as stated in their respective file headers and
+reproduced in Section 6 below.
+
+5. Disclaimer of Warranty and Limitation of Liability
+
+THIS SOFTWARE IS PROVIDED BY THE CLADEDB AUTHORS "AS IS" AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+EVENT SHALL THE CLADEDB AUTHORS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+6. BSD-3-Clause License (Applicable Only to Components Listed in Section 4)
+
+Copyright 2026 The CladeDB Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+   * Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+   * Neither the name of The CladeDB Authors nor the names of its contributors
+     may be used to endorse or promote products derived from this software
+     without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

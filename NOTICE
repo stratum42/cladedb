@@ -1,0 +1,31 @@
+CladeDB
+Copyright 2026 The CladeDB Authors. All rights reserved.
+
+This distribution is governed by the CladeDB Source-Private & Community Binary
+License (see LICENSE). Client SDKs under pkg/ and sdk/, public C ABI headers
+under cabi/, and companion integrations under plugins/ are licensed under the
+BSD-3-Clause License as noted in LICENSE and their respective file headers.
+
+Third-Party Software Attributions:
+
+1. quic-go (github.com/quic-go/quic-go)
+   License: MIT License
+   Used for QUIC transport networking.
+
+2. golang.org/x/* supplementary packages
+   - golang.org/x/crypto
+   - golang.org/x/net
+   - golang.org/x/sys
+   License: BSD-3-Clause License
+   Used as transitive networking, cryptography, and OS interface packages.
+
+3. Go / Billet Standard Library and Runtime Toolchain
+   License: BSD-3-Clause License
+   Used for the standard library, cryptography primitives, and runtime execution.
+
+Trademark Notice:
+CladeDB is an independent project by The CladeDB Authors (stratum42) and is
+not affiliated with, sponsored by, or endorsed by any third-party hardware,
+operating system, or software vendor. Any operating system, processor
+architecture, or hardware target identifiers referenced for compatibility or
+cross-compilation remain the property of their respective owners.

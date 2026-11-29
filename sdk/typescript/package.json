@@ -1,0 +1,19 @@
+{
+  "name": "@cladedb/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency canonical little-endian binary wire codec, fluent SSA builder, and typed QUIC client SDK for CladeDB (ALPN cladedb-dli/1)",
+  "type": "module",
+  "license": "BSD-3-Clause",
+  "exports": {
+    ".": "./src/index.ts",
+    "./wire": "./src/wire.ts",
+    "./ssa": "./src/ssa.ts",
+    "./client": "./src/client.ts"
+  },
+  "scripts": {
+    "test": "node --test test/wire.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "clade-bi",
+  "displayName": "CladeDB Natural Language BI",
+  "version": "1.0.0",
+  "description": "Zero-ETL Natural Language Business Intelligence over live CladeDB HTAP operational databases with GPU/DFP-verified exact DEC128 analytics, anomaly detection, 1-page subtree drill-downs, and interactive Generative UI dashboards.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Discover our live CladeDB business data model and build an executive revenue dashboard rolled up by parent route and cabin",
+    "Analyze our daily revenue trend with period-over-period growth, a 3-day moving average, and peak/trough highlights",
+    "Detect statistical revenue anomalies across live operational flights and drill down into the exact underlying PNR records"
+  ]
+}
