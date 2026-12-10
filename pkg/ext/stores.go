@@ -155,6 +155,7 @@ type VectorStore interface {
 	AppendNew(id uint64, vec []float32) (uint32, error)
 	Reinstate(id uint64, prevSlot uint32) error
 	Search(query []float32, k int, scope map[uint64]bool) ([]VectorHit, error)
+	SearchFast(query []float32, k int, scope map[uint64]bool) ([]VectorHit, error)
 	Compact() (uint64, error)
 	LiveCount() uint64
 	Flush() error

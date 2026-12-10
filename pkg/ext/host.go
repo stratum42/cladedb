@@ -78,6 +78,7 @@ type HostContext interface {
 	BlobLookupByHash(spaceName string, sha256 [32]byte) (dli.LOHandle, bool, error)
 	BlobRead(h dli.LOHandle, dst []byte, off int64) (int, error)
 	BlobCreate(spaceName string, uowID uint64, data []byte) (dli.LOHandle, error)
+	BlobCreateBatch(spaceName string, uowID uint64, blobs [][]byte) ([]dli.LOHandle, error)
 	BlobClone(uowID uint64, h dli.LOHandle) (dli.LOHandle, error)
 
 	// RAM-resident hierarchical MEMSPACE access (TTLs, leases, Dec128 counters, watch).

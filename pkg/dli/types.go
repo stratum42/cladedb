@@ -444,6 +444,9 @@ type CallRequest struct {
 	LOSpace    string
 	LOFlags    uint16
 	FollowLink string
+	// Limit optionally caps the number of visible index matches materialized by
+	// an index-backed GN scan (0 = unbounded).
+	Limit int
 }
 
 // CallResponse carries the outcome of a DL/I or Smart Large Object call.

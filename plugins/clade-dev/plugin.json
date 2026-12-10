@@ -1,0 +1,12 @@
+{
+  "name": "clade-dev",
+  "displayName": "CladeDB Development & Principal DBA",
+  "version": "1.0.0",
+  "description": "AI-native CladeDB development and Principal DBA companion: hierarchical schema design, schema auditing & benchmarking, safe DDL validation/application, DL/I path explain, Go/Python/TypeScript/Perl client codegen, telemetry, shard/backup inspection, and online reorg over live CladeDB instances.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a hierarchical CladeDB schema for our order-to-cash domain with exact DEC128 money fields, audit it for hot roots, and generate a Go client",
+    "Validate and apply our new DDL, then explain the DL/I access path for fetching a customer's open orders and line items",
+    "Inspect live CladeDB telemetry, check for schema drift and shard skew, and recommend whether an online reorg is needed"
+  ]
+}

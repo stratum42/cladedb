@@ -15,26 +15,48 @@ PLUGINS_BASE="${GEMINI_PLUGINS_DIR:-${HOME}/.gemini/config/plugins}"
 INSTALL_DIR="${PLUGINS_BASE}/clade-bi"
 CLADE_SERVER_DEFAULT="${CLADE_SERVER:-127.0.0.1:7443}"
 
-# Locate Billet compiler first (required for CladeDB's billet/decimal + billet/vec packages).
-GO_BIN="${GO_BIN:-${BILLET_GO:-${CLADE_GO:-}}}"
-if [ -z "${GO_BIN}" ]; then
-  if [ -x "${REPO_ROOT}/../billet/bin/go" ]; then
-    GO_BIN="${REPO_ROOT}/../billet/bin/go"
-  elif command -v go >/dev/null 2>&1; then
-    GO_BIN="$(command -v go)"
-  else
-    echo "clade-bi install: could not find billet or go compiler (set GO_BIN or BILLET_GO=/path/to/go)" >&2
-    exit 1
-  fi
-fi
-
-echo "==> Building clade-mcp with ${GO_BIN}..."
 mkdir -p "${INSTALL_DIR}/bin" "${INSTALL_DIR}/assets" "${INSTALL_DIR}/skills/clade-nlbi" "${INSTALL_DIR}/agents" "${INSTALL_DIR}/rules"
-(
-  cd "${REPO_ROOT}"
-  "${GO_BIN}" build -o "${INSTALL_DIR}/bin/clade-mcp" ./cmd/clade-mcp
-)
-chmod 0755 "${INSTALL_DIR}/bin/clade-mcp"
+BIN_PATH="${INSTALL_DIR}/bin/clade-mcp"
+
+if [ -n "${CLADE_MCP_BIN:-}" ] && [ -x "${CLADE_MCP_BIN}" ]; then
+  echo "==> Using CLADE_MCP_BIN=${CLADE_MCP_BIN}..."
+  cp "${CLADE_MCP_BIN}" "${BIN_PATH}"
+elif command -v clade-mcp >/dev/null 2>&1; then
+  FOUND_BIN="$(command -v clade-mcp)"
+  echo "==> Using preinstalled clade-mcp at ${FOUND_BIN}..."
+  cp "${FOUND_BIN}" "${BIN_PATH}"
+elif [ -x "${REPO_ROOT}/bin/clade-mcp" ]; then
+  echo "==> Using local clade-mcp at ${REPO_ROOT}/bin/clade-mcp..."
+  cp "${REPO_ROOT}/bin/clade-mcp" "${BIN_PATH}"
+elif [ -d "${REPO_ROOT}/cmd/clade-mcp" ]; then
+  # Locate Billet compiler first (required for CladeDB's billet/decimal + billet/vec packages).
+  GO_BIN="${GO_BIN:-${BILLET_GO:-${CLADE_GO:-}}}"
+  if [ -z "${GO_BIN}" ]; then
+    if [ -x "${REPO_ROOT}/../billet/bin/go" ]; then
+      GO_BIN="${REPO_ROOT}/../billet/bin/go"
+    elif command -v go >/dev/null 2>&1; then
+      GO_BIN="$(command -v go)"
+    else
+      echo "clade-bi install: could not find billet or go compiler (set GO_BIN or CLADE_MCP_BIN)" >&2
+      exit 1
+    fi
+  fi
+  echo "==> Building clade-mcp from source with ${GO_BIN}..."
+  (
+    cd "${REPO_ROOT}"
+    "${GO_BIN}" build -o "${BIN_PATH}" ./cmd/clade-mcp
+  )
+else
+  cat >&2 <<EOF
+clade-bi install: could not locate a clade-mcp binary.
+Download the CladeDB Community Edition tarball for your platform from:
+  https://github.com/stratum42/cladedb/releases
+Then either put bin/clade-mcp on your PATH or re-run with:
+  CLADE_MCP_BIN=/path/to/clade-mcp ./plugins/clade-bi/install.sh
+EOF
+  exit 1
+fi
+chmod 0755 "${BIN_PATH}"
 
 echo "==> Staging plugin bundle into ${INSTALL_DIR}..."
 cp "${SCRIPT_DIR}/plugin.json" "${INSTALL_DIR}/plugin.json"
